@@ -1,0 +1,42 @@
+package com.ecommerce.application.service;
+
+import com.ecommerce.application.entity.Product;
+import com.ecommerce.application.repository.ProductRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class ProductService {
+
+    private final ProductRepository repo;
+
+    public ProductService(ProductRepository repo) {
+        this.repo = repo;
+    }
+
+    public Product addProduct(Product product) {
+        return repo.save(product);
+    }
+
+    public Product updateProduct(Long id, Product product) {
+        Product existing = repo.findById(id).orElseThrow();
+        existing.setName(product.getName());
+        existing.setDescription(product.getDescription());
+        existing.setPrice(product.getPrice());
+        existing.setStock(product.getStock());
+        return repo.save(existing);
+    }
+
+    public void deleteProduct(Long id) {
+        repo.deleteById(id);
+    }
+
+    public List<Product> getAllProducts() {
+        return repo.findAll();
+    }
+
+    public Product getProduct(Long id) {
+        return repo.findById(id).orElseThrow();
+    }
+}

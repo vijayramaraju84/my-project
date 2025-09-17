@@ -1,0 +1,30 @@
+package com.employee.application.controller;
+
+import com.employee.application.entity.Employee;
+import com.employee.application.repository.EmployeeRepository;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Optional;
+
+@RestController
+@RequestMapping("/auth")
+public class AuthController {
+
+    private final EmployeeRepository repository;
+
+    public AuthController(EmployeeRepository repository) {
+        this.repository = repository;
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestParam String username, @RequestParam String password) {
+        Optional<Employee> employee = repository.findByName(username);
+
+        if (employee.isPresent() && employee.get().getPassword().equals(password)) {
+            return ResponseEntity.ok(employee.get());
+        } else {
+            return ResponseEntity.status(401).body("Invalid credentials");
+        }
+    }
+}

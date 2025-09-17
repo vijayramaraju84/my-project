@@ -1,0 +1,5 @@
+package com.ecommerce.applicatione.repository;
+
+public class ProductRepository {
+
+}

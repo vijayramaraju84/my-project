@@ -1,0 +1,18 @@
+package com.ecommerce.application.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class StockStatus {
+
+    @Id
+    private Integer id;   // 1 = In Stock, 2 = Out of Stock, etc.
+
+    @Column(nullable = false, unique = true)
+    private String statusName;   // "In Stock", "Out of Stock"
+}

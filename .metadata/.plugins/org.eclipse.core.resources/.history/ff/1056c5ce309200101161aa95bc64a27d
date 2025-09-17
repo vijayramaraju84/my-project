@@ -1,0 +1,5 @@
+package com.employee.application.config;
+
+public class WebConfig {
+
+}

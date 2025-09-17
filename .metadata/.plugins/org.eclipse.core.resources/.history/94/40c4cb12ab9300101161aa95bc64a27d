@@ -1,0 +1,64 @@
+package com.ecommerce.application.controller;
+
+
+import com.ecommerce.application.dto.ProductDto;
+import com.ecommerce.application.entity.*;
+import com.ecommerce.application.service.*;
+
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/products")
+public class ProductController {
+
+    private final ProductService service;
+
+    public ProductController(ProductService service) {
+        this.service = service;
+    }
+
+    // ---------------- EMPLOYEE APIs ----------------
+    @PostMapping("/add")
+    public Product addProduct(@RequestBody Product product) {
+        return service.addProduct(product);
+    }
+
+    @PutMapping("/{id}")
+    public Product updateProduct(@PathVariable Long id, @RequestBody Product product) {
+        return service.updateProduct(id, product);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteProduct(@PathVariable Long id) {
+        service.deleteProduct(id);
+    }
+
+    // ---------------- USER APIs ----------------
+    @GetMapping
+    public List<ProductDto> getAllProducts() {
+        return service.getAllProducts().stream()
+                .map(p -> ProductDto.builder()
+                        .id(p.getId())
+                        .name(p.getName())
+                        .description(p.getDescription())
+                        .price(p.getPrice())
+                        .stockStatus(p.getStockStatus().getStatusName())
+                        .build())
+                .toList();
+    }
+
+    @GetMapping("/{id}")
+    public ProductDto getProduct(@PathVariable Long id) {
+        Product p = service.getProduct(id);
+        return ProductDto.builder()
+                .id(p.getId())
+                .name(p.getName())
+                .description(p.getDescription())
+                .price(p.getPrice())
+                .stockStatus(p.getStockStatus().getStatusName())
+                .build();
+    }
+
+}
